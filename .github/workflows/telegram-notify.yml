@@ -26,7 +26,13 @@ jobs:
           # Найти новые index.md во всём диапазоне коммитов пуша
           BEFORE=${{ github.event.before }}
           AFTER=${{ github.event.after }}
-          posts=$(git -c core.quotepath=false diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- 'content/blog/**/index.md')
+
+          # Первый пуш в ветку: BEFORE — нули, diff между ними невозможен
+          if echo "$BEFORE" | grep -qE '^0+$'; then
+            posts=$(git ls-tree -r --name-only "$AFTER" -- 'content/blog/' | grep 'index\.md$')
+          else
+            posts=$(git -c core.quotepath=false diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- 'content/blog/**/index.md')
+          fi
 
           if [ -z "$posts" ]; then
             echo "Новых постов нет"
