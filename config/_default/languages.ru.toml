@@ -1,10 +1,10 @@
 languageCode = "ru"
 languageName = "Русский"
 weight = 1
-title = "Black Balance"
+title = "Баланс Черного"
 
 [params.author]
-  name = "Black Balance"
+  name = "Баланс Черного"
   image = "img/avatar.png"
   headline = "TODO: заполнить"
   links = [
