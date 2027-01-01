@@ -1,0 +1,13 @@
+languageCode = "ru"
+languageName = "Русский"
+weight = 1
+title = "Black Balance"
+
+[params.author]
+  name = "Black Balance"
+  image = "img/avatar.png"
+  headline = "TODO: заполнить"
+  links = [
+    { github = "https://github.com/TheBlackBalance" },
+    { telegram = "#" },
+  ]
