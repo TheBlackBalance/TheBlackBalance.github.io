@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://theblackbalance.github.io/sitemap.xml
